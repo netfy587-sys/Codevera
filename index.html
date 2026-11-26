@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codevera | Learning to Code: Programming Basics for Beginners</title>
+<meta name="description" content="Codevera is an independent reading space about learning to code: core programming ideas, how to choose a first language and how to build a steady practice habit.">
+
+<!-- Google AdSense / Google Ads script: paste your site code here (inside head) -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{--ink:#1A1033;--vio:#5B2DD6;--vio-d:#4520AE;--vio-l:#EEE9FC;--pink:#FF4F8B;--white:#fff;--bg:#FAF8FF;--text:#271E3D;--muted:#665F7C;--line:#E3DDF3;--r:14px;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--white);color:var(--text);line-height:1.75;font-size:17px;width:100%;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--vio-d)}
+a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;line-height:1.14;color:var(--ink);letter-spacing:-.025em}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 28px}
+.narrow{max-width:780px}
+header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.brand span{font-weight:800;font-size:1.5rem;letter-spacing:-.03em}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.93rem}
+nav a:hover{color:var(--vio)}
+.hero{background:var(--bg);padding:72px 0 84px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5vw,4rem);margin-bottom:20px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--vio),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.12rem;max-width:520px;margin-bottom:30px}
+.btn{display:inline-block;background:var(--vio);color:#fff;text-decoration:none;padding:15px 30px;border-radius:12px;font-weight:700;transition:background .2s}
+.btn:hover{background:var(--vio-d)}
+.ed{background:var(--ink);border-radius:16px;box-shadow:0 26px 60px rgba(26,16,51,.25);overflow:hidden}
+.ed-bar{display:flex;gap:8px;padding:13px 16px;background:#251847}
+.ed-bar i{width:11px;height:11px;border-radius:50%;display:block;background:#4B3B7A}
+.ed-bar i:nth-child(1){background:#FF6B8A}.ed-bar i:nth-child(2){background:#FFC857}.ed-bar i:nth-child(3){background:#5BD6A5}
+.ed pre{font-family:var(--mono);font-size:.9rem;line-height:1.9;color:#D8D0F2;padding:22px 24px;overflow-x:auto}
+.ed .k{color:#B69CFF}.ed .s{color:#7FE3C0}.ed .n{color:#FF8FB4}.ed .c{color:#8479AE}
+section{padding:84px 0}
+.tint{background:var(--bg)}
+.sec-head{max-width:700px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(2rem,3.6vw,2.7rem);margin-bottom:14px}
+.sec-head p{color:var(--muted)}
+.intro{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.intro h2{font-size:clamp(2rem,3.4vw,2.6rem)}
+.intro p{margin-bottom:20px;color:var(--muted)}
+.ideas{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.id{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:30px 30px 26px}
+.id h3{font-size:1.35rem;margin-bottom:8px}
+.id p{color:var(--muted);font-size:.98rem;margin-bottom:16px}
+.id code{display:block;font-family:var(--mono);font-size:.86rem;background:var(--vio-l);color:var(--vio-d);padding:14px 16px;border-radius:10px;line-height:1.7;white-space:pre-wrap}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split.flip .pic{order:2}
+.pic{border-radius:var(--r);overflow:hidden;background:#c9bdf0}
+.pic img{width:100%;height:100%;min-height:440px;object-fit:cover}
+.split h2{font-size:clamp(1.9rem,3.2vw,2.5rem);margin-bottom:18px}
+.split p{color:var(--muted);margin-bottom:18px}
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.pt{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:24px 20px;position:relative}
+.pt b{display:inline-flex;width:36px;height:36px;border-radius:10px;background:var(--vio);color:#fff;align-items:center;justify-content:center;font-family:var(--mono);margin-bottom:14px}
+.pt:nth-child(even) b{background:var(--pink)}
+.pt h3{font-size:1.1rem;margin-bottom:6px}
+.pt p{font-size:.92rem;color:var(--muted);line-height:1.6}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+table{width:100%;border-collapse:collapse;min-width:660px}
+th,td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);font-size:.96rem;vertical-align:top}
+th{background:var(--ink);color:#fff;font-weight:700}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:800;color:var(--vio-d)}
+.habits{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.hb{border-top:4px solid var(--vio);padding:22px 0 0}
+.hb:nth-child(2){border-color:var(--pink)}
+.hb:nth-child(3){border-color:var(--ink)}
+.hb h3{font-size:1.25rem;margin-bottom:8px}
+.hb p{color:var(--muted);font-size:.98rem}
+.gal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.gal figure{margin:0}
+.gal .ph{border-radius:var(--r);overflow:hidden;background:#c9bdf0}
+.gal img{width:100%;height:260px;object-fit:cover}
+.gal figcaption{font-size:.92rem;color:var(--muted);padding-top:10px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:700;font-size:1.06rem;list-style:none;display:flex;justify-content:space-between;gap:20px;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--vio)}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:14px;color:var(--muted)}
+.ad-slot{width:100%;max-width:1200px;margin:0 auto;padding:30px 28px;min-height:120px;text-align:center}
+.disclaimer{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--vio);border-radius:var(--r);padding:32px 36px}
+.disclaimer h3{font-size:1.3rem;margin-bottom:12px}
+.disclaimer p{color:var(--muted);font-size:.96rem;margin-bottom:10px}
+footer{background:var(--ink);color:#A79EC4;padding:56px 0 32px}
+.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:32px}
+footer .brand,footer .brand span{color:#fff}
+.foot p{max-width:420px;font-size:.95rem;margin-top:14px}
+.foot ul{list-style:none}
+.foot li{margin-bottom:10px}
+.foot a{color:#fff;text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.copy{border-top:1px solid rgba(255,255,255,.14);padding-top:20px;font-size:.88rem}
+@media(max-width:960px){
+nav{display:none}
+.hero-grid,.intro,.split{grid-template-columns:1fr;gap:36px}
+.split.flip .pic{order:0}
+.ideas,.habits,.gal{grid-template-columns:1fr}
+.path{grid-template-columns:1fr 1fr}
+.gal img{height:230px}
+.pic img{min-height:300px}
+section{padding:58px 0}
+}
+@media(max-width:560px){.path{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Codevera home">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#5B2DD6"/><path d="M15 13l-7 7 7 7M25 13l7 7-7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="2.4" fill="#FF4F8B"/></svg>
+      <span>Codevera</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#ideas">Core ideas</a></li>
+        <li><a href="#path">Learning path</a></li>
+        <li><a href="#languages">Languages</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Learn to code, <em>one idea at a time</em>.</h1>
+      <p>Codevera is an independent reading space about learning to code. We explain core programming ideas in plain language, compare beginner-friendly languages and share habits that keep learning steady.</p>
+      <a class="btn" href="#about">Start reading</a>
+    </div>
+    <div class="ed" role="img" aria-label="Small code editor showing a simple greeting program">
+      <div class="ed-bar"><i></i><i></i><i></i></div>
+<pre><span class="c"># a tiny first program</span>
+<span class="k">name</span> = <span class="s">"Asha"</span>
+<span class="k">for</span> day <span class="k">in</span> <span class="k">range</span>(<span class="n">3</span>):
+    <span class="k">print</span>(<span class="s">"Hello,"</span>, name, day + <span class="n">1</span>)</pre>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap intro">
+    <h2>Why Codevera exists</h2>
+    <div>
+      <p>Programming looks mysterious from the outside: screens of symbols, strange words and a reputation for being only for experts. In reality, writing code is the careful skill of giving clear instructions, and anyone patient enough can learn the basics.</p>
+      <p>Codevera was created to make the first steps friendlier. Each article explains one idea simply, such as what a variable is, why loops save effort or how to read an error message without panic.</p>
+      <p>We do not sell courses, tools or certificates. Our goal is to build understanding and confidence, so you can choose your own path and learn at your own pace.</p>
+    </div>
+  </div>
+</section>
+
+<div class="ad-slot">
+  <!-- Google ad unit 1: paste your ad code here -->
+  <!--
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1111111111" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  -->
+</div>
+
+<section id="ideas" class="tint" style="padding-top:60px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Four ideas behind almost every program</h2>
+      <p>Whatever language you choose, these building blocks appear again and again.</p>
+    </div>
+    <div class="ideas">
+      <div class="id"><h3>Variables</h3><p>A named box that holds a value, such as a number or a piece of text, so the program can use it later.</p><code>age = 25
+city = "Pune"</code></div>
+      <div class="id"><h3>Conditions</h3><p>Let a program choose between actions, doing one thing if something is true and another if it is not.</p><code>if age &gt;= 18:
+    print("Adult")</code></div>
+      <div class="id"><h3>Loops</h3><p>Repeat an action many times without writing it out again and again.</p><code>for i in range(5):
+    print(i)</code></div>
+      <div class="id"><h3>Functions</h3><p>A reusable set of instructions with a name, so you can run the same steps whenever you need them.</p><code>def greet(name):
+    return "Hi " + name</code></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="pic"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80" alt="Laptop screen displaying program code" loading="lazy"></div>
+    <div>
+      <h2>Reading errors without fear</h2>
+      <p>Every programmer, from beginner to expert, sees error messages every day. They are not signs of failure. They are the computer's way of telling you where it got confused, and learning to read them is one of the most useful skills you can build early.</p>
+      <p>Start with the last lines of the message, which often name the problem and the line number. Check for small causes first: a missing bracket, a misspelt word or the wrong kind of quote mark. Most beginner bugs are tiny typing slips.</p>
+      <p>When you get stuck, take a short break, explain the problem aloud in simple words and search for the exact message. Calm, patient debugging teaches more than any lesson.</p>
+    </div>
+  </div>
+</section>
+
+<section id="path" class="tint">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>A gentle learning path</h2>
+      <p>One sensible order for beginners. Move at whatever speed feels comfortable.</p>
+    </div>
+    <div class="path">
+      <div class="pt"><b>1</b><h3>Understand the ideas</h3><p>Learn what variables, conditions and loops are before worrying about syntax.</p></div>
+      <div class="pt"><b>2</b><h3>Pick one language</h3><p>Choose a beginner-friendly language and stay with it for a while.</p></div>
+      <div class="pt"><b>3</b><h3>Write tiny programs</h3><p>Build small things like a calculator or a quiz to practise what you learn.</p></div>
+      <div class="pt"><b>4</b><h3>Read other code</h3><p>Studying simple examples shows how others solve problems clearly.</p></div>
+      <div class="pt"><b>5</b><h3>Build a small project</h3><p>Combine your skills into something personal and keep improving it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="languages">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Choosing a first language</h2>
+      <p>There is no single best language. This general guide shows what some popular ones are commonly used for.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Language</th><th>Often used for</th><th>Beginner feel</th><th>Good to know</th></tr></thead>
+        <tbody>
+          <tr><td>Python</td><td>Automation, data and general scripting</td><td>Reads almost like plain English</td><td>Indentation matters</td></tr>
+          <tr><td>JavaScript</td><td>Interactive web pages</td><td>Runs right in your browser</td><td>Can behave in surprising ways</td></tr>
+          <tr><td>HTML &amp; CSS</td><td>Structure and styling of web pages</td><td>Visual and immediate</td><td>Describe pages, not full programs</td></tr>
+          <tr><td>SQL</td><td>Asking questions of data stored in tables</td><td>Short, readable commands</td><td>Focused on data, not whole apps</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <div class="sec-head"><h2>Habits that keep you going</h2></div>
+    <div class="habits">
+      <div class="hb"><h3>Practise a little daily</h3><p>Twenty or thirty minutes most days works better than a long weekly marathon.</p></div>
+      <div class="hb"><h3>Type it yourself</h3><p>Copying and pasting skips learning. Typing examples builds familiarity with the patterns.</p></div>
+      <div class="hb"><h3>Build, then refine</h3><p>Get something working first, however rough, and improve it step by step.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>Where code gets written</h2><p>Ordinary desks, quiet corners and curious minds.</p></div>
+    <div class="gal">
+      <figure><div class="ph"><img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&w=700&q=80" alt="Laptop with code beside a notebook" loading="lazy"></div><figcaption>Notes and practice go hand in hand.</figcaption></figure>
+      <figure><div class="ph"><img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=700&q=80" alt="Colourful code on a screen" loading="lazy"></div><figcaption>Colour coding helps the eye follow structure.</figcaption></figure>
+      <figure><div class="ph"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80" alt="Team discussing work at laptops" loading="lazy"></div><figcaption>Learning is easier with other people.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="ad-slot">
+  <!-- Google ad unit 2: paste your ad code here -->
+  <!--
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="2222222222" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  -->
+</div>
+
+<section id="faq" class="tint">
+  <div class="wrap narrow">
+    <div class="sec-head"><h2>Common questions</h2></div>
+    <details><summary>Does Codevera sell courses or coding tools?</summary><p>No. Codevera is an informational website. We do not sell courses, certificates, software or any other products or services. The pages are written only to share general learning ideas.</p></details>
+    <details><summary>Do I need to be good at maths to learn coding?</summary><p>Not for most beginner programming. Logical thinking and patience matter more. Some areas use more maths, but you can start without it.</p></details>
+    <details><summary>How long does it take to learn the basics?</summary><p>It varies. Many people become comfortable with the fundamentals in a few months of regular practice, and learning continues for years after that.</p></details>
+    <details><summary>What if I feel stuck all the time?</summary><p>That feeling is normal. Return to a smaller example, break the problem into steps and keep practising. Struggle is part of how programming skills form.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="disclaimer" role="note">
+      <h3>Disclaimer</h3>
+      <p>The content on Codevera is provided for general informational and educational purposes only. It reflects common observations about programming and should not be treated as professional software engineering, career or educational advice.</p>
+      <p>Languages, tools and learning paths change over time, and results differ between people. Code examples are simplified for illustration. Product and language names belong to their respective owners and do not imply endorsement. Images are used for illustration only and do not represent or endorse any specific product, brand or service.</p>
+      <p>Codevera does not sell products or services and makes no guarantees about results from applying the ideas shared here. Any decision you make is your own responsibility. Third-party advertising may appear on this site, and we are not responsible for the content of external advertisers.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top" aria-label="Codevera home">
+          <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff"/><path d="M15 13l-7 7 7 7M25 13l7 7-7 7" fill="none" stroke="#5B2DD6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="2.4" fill="#FF4F8B"/></svg>
+          <span>Codevera</span>
+        </a>
+        <p>An independent reading space about learning to code and understanding programming basics.</p>
+      </div>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+    <div class="copy">&copy; 2026 Codevera. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>
